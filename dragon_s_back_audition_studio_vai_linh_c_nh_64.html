@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGON'S BACK — Audition Studio | Vai LINH (Gia Linh)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f1115;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .font-cinema {
+      font-family: 'Cinzel', serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1115;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272c36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+    /* Cinema film grain & rain ambient overlay */
+    .cinema-backdrop {
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #0f1115 0%, #13161c 100%);
+    }
+    .glass-card {
+      background: rgba(24, 28, 36, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .active-line-glow {
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, rgba(24, 28, 36, 0.85) 100%) !important;
+    }
+    .word-span {
+      transition: color 0.12s ease, text-shadow 0.12s ease, transform 0.12s ease;
+      display: inline-block;
+    }
+    .word-spoken {
+      color: #fbbf24;
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+    }
+    .word-current {
+      color: #ffffff;
+      background: rgba(245, 158, 11, 0.28);
+      border-radius: 6px;
+      padding: 0 4px;
+      margin: 0 -2px;
+      text-shadow: 0 0 16px rgba(251, 191, 36, 0.8);
+    }
+    /* Custom range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #272c36;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: #f59e0b;
+      margin-top: -5px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    }
+  </style>
+</head>
+<body class="cinema-backdrop min-h-screen pb-36 selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification (Thay thế alert) -->
+  <div id="toast-box" class="fixed top-4 right-4 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-[-10px]">
+    <div class="glass-card border-amber-500/40 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+      <p id="toast-message" class="text-sm text-slate-100 font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Top Cinema Header -->
+  <header class="sticky top-0 z-30 glass-card border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500/20 to-sky-500/20 border border-amber-400/30 flex items-center justify-center shrink-0">
+          <!-- Film Clapper SVG -->
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 10v8a2 2 0 002 2h14a2 2 0 002-2v-8M3 10l2.5-5h13L21 10M8 5l2 5M14 5l2 5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-cinema text-base sm:text-lg font-bold tracking-wider text-amber-400">DRAGON'S BACK</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 font-medium">CẢNH 64 · AUDITION</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Nhân vật: <strong class="text-white">LINH (Gia Linh)</strong> · <span class="text-slate-400">Đợi Jack dưới mưa (Hà Nội, 1990)</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Ambient Rain Toggle -->
+        <button id="btn-rain-toggle" onclick="toggleRainSound()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700/90 text-sky-300 border border-sky-500/25 transition flex items-center gap-2 cursor-pointer" title="Bật/tắt tiếng mưa rơi nền giúp bé dễ nhập tâm">
+          <svg id="rain-icon" class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 16.2A4.5 4.5 0 0017.5 8h-1.8A7 7 0 104 14.9M16 14v6M8 14v6M12 16v6" />
+          </svg>
+          <span id="rain-label">Tiếng mưa nền: Tắt</span>
+        </button>
+
+        <!-- Character & Acting Guide Modal Trigger -->
+        <button onclick="toggleGuideModal(true)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Hồ sơ & Cách diễn</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+
+    <!-- Audio Upload & Studio Control Panel -->
+    <section class="glass-card rounded-3xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Phòng Thu & Đính Kèm File Audio Của Bạn
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Tải lên 3 file <code class="text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded">.wav / .mp3</code> đã tạo từ AI Studio để chạy sub chữ đồng bộ từng từ, hoặc dùng chế độ nghe thử có sẵn.
+          </p>
+        </div>
+
+        <!-- Mode Controls: Show/Hide Jack Cues & Calibrator -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-toggle-cues" onclick="toggleJackCues()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition flex items-center gap-1.5 cursor-pointer">
+            <span id="cue-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="cue-toggle-text">Chế độ: Chỉ giọng Linh (Khớp file AI)</span>
+          </button>
+
+          <button id="btn-toggle-calibrator" onclick="toggleCalibratorMode()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/25 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span>Chỉnh khớp thời gian Sub</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Part Tabs & File Upload Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-4">
+        <!-- Part 1 Card -->
+        <div id="part-card-0" onclick="selectPart(0)" class="rounded-2xl p-3.5 border border-amber-400/50 bg-amber-500/10 cursor-pointer transition hover:border-amber-400">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Nhịp 1 · 4 câu đầu</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Nỗi áy náy & Sự lựa chọn</h3>
+            </div>
+            <span id="badge-status-0" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">Chế độ Demo</span>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+            <label class="flex-1 text-center px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-dashed border-amber-400/40 text-xs font-medium text-amber-300 cursor-pointer transition truncate">
+              <span id="file-label-0">📂 Đính kèm Cảnh 1 (.wav)</span>
+              <input type="file" accept="audio/*" class="hidden" onchange="handleFileUpload(0, event)" />
+            </label>
+            <button onclick="playPart(0)" class="p-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition cursor-pointer" title="Phát Nhịp 1">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Part 2 Card -->
+        <div id="part-card-1" onclick="selectPart(1)" class="rounded-2xl p-3.5 border border-white/10 bg-slate-900/50 cursor-pointer transition hover:border-amber-400/40">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Nhịp 2 · 4 câu giữa</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Quá khứ & Sự mất mát</h3>
+            </div>
+            <span id="badge-status-1" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">Chế độ Demo</span>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+            <label class="flex-1 text-center px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-dashed border-sky-400/40 text-xs font-medium text-sky-300 cursor-pointer transition truncate">
+              <span id="file-label-1">📂 Đính kèm Cảnh 2 (.wav)</span>
+              <input type="file" accept="audio/*" class="hidden" onchange="handleFileUpload(1, event)" />
+            </label>
+            <button onclick="playPart(1)" class="p-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition cursor-pointer" title="Phát Nhịp 2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Part 3 Card -->
+        <div id="part-card-2" onclick="selectPart(2)" class="rounded-2xl p-3.5 border border-white/10 bg-slate-900/50 cursor-pointer transition hover:border-amber-400/40">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Nhịp 3 · 4 câu cuối</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Sự đồng cảm & Thấu hiểu</h3>
+            </div>
+            <span id="badge-status-2" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">Chế độ Demo</span>
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+            <label class="flex-1 text-center px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-dashed border-emerald-400/40 text-xs font-medium text-emerald-300 cursor-pointer transition truncate">
+              <span id="file-label-2">📂 Đính kèm Cảnh 3 (.wav)</span>
+              <input type="file" accept="audio/*" class="hidden" onchange="handleFileUpload(2, event)" />
+            </label>
+            <button onclick="playPart(2)" class="p-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition cursor-pointer" title="Phát Nhịp 3">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calibrator Helper Banner (Hidden by default) -->
+      <div id="calibrator-banner" class="hidden mt-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-amber-200 space-y-1">
+          <p class="font-semibold">🎚️ Chế độ Cân chỉnh mốc thời gian Sub (Timestamp Calibrator):</p>
+          <p class="text-amber-100/80">Hệ thống đã tự động chia tỷ lệ thời gian theo độ dài từng câu. Nếu câu nào chạy hơi sớm/trễ so với giọng AI của bạn, hãy bấm <strong>"Gắn mốc hiện tại"</strong> ngay khi giọng đọc bắt đầu câu đó.</p>
+        </div>
+        <button onclick="autoRecalculateTimestamps()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-semibold text-amber-200 shrink-0 cursor-pointer">
+          ↺ Đặt lại chia tự động
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Part Director Breakdown & Synced Script View -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left Column: Bối cảnh, Hành động, Tâm trạng, Giọng nói (5 cols) -->
+      <aside class="lg:col-span-5 space-y-4">
+        <div class="glass-card rounded-3xl p-5 space-y-4 border-l-4 border-l-amber-400">
+          <div class="flex items-center justify-between">
+            <span id="detail-part-tag" class="text-xs font-bold uppercase tracking-widest text-amber-400">PHÂN TÍCH DIỄN XUẤT · NHỊP 1</span>
+            <span class="text-xs text-slate-400">Bối cảnh: Ngoài nhà giam Hà Nội</span>
+          </div>
+          <h2 id="detail-part-title" class="text-xl font-bold text-white">Nỗi áy náy & Sự lựa chọn</h2>
+
+          <!-- 1. Bối cảnh & Hành động -->
+          <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-white/5 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
+              <span>🎬 Bối cảnh & Hành động hình thể</span>
+            </div>
+            <p id="detail-context" class="text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <!-- 2. Tâm trạng & Cảm xúc -->
+          <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-white/5 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+              <span>💛 Tâm trạng & Nội tâm nhân vật</span>
+            </div>
+            <p id="detail-mood" class="text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <!-- 3. Cách diễn & Giọng nói -->
+          <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-white/5 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+              <span>🎙️ Kỹ thuật Giọng nói & Nhịp điệu</span>
+            </div>
+            <p id="detail-voice" class="text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <!-- Camera & Audition Note -->
+          <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-400/20 text-xs text-sky-200 leading-relaxed">
+            <strong>💡 Lưu ý ống kính:</strong> Đứng yên tại điểm đánh dấu, tay cầm bông hồng, mắt nhìn thẳng vào người đọc thoại Jack (đang quỳ ngang tầm mắt), không quay đi để máy quay bắt trọn ánh mắt.
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Synced Subtitle / Teleprompter Script (7 cols) -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <span>📜 Kịch Bản Chạy Sub Đồng Bộ (Teleprompter)</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">Bấm vào bất kỳ câu thoại nào của Linh để nhảy tới đoạn âm thanh đó</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-loop-line" onclick="toggleLoopLine()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 transition flex items-center gap-1.5 cursor-pointer" title="Lặp lại câu đang chọn để bé tập nói theo">
+                <span>🔁 Lặp 1 câu: Tắt</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lines Container -->
+          <div id="script-lines-container" class="mt-4 space-y-3.5">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Audio Player & Subtitle Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 glass-card border-t border-white/15 shadow-2xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Live Floating Subtitle Preview Strip -->
+      <div class="mb-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 shrink-0">SUB</span>
+          <p id="live-subtitle-en" class="text-sm sm:text-base font-semibold text-white truncate">Sẵn sàng phát thoại Nhịp 1...</p>
+        </div>
+        <p id="live-subtitle-vi" class="hidden md:block text-xs text-slate-400 italic truncate max-w-xs">Bấm Play để bắt đầu chạy phụ đề</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="flex items-center gap-3">
+        <span id="time-current" class="text-xs font-mono text-slate-300 w-10 text-right">0:00</span>
+        <input id="seek-slider" type="range" min="0" max="100" step="0.1" value="0" class="flex-1 cursor-pointer" oninput="handleSeekInput(this.value)" />
+        <span id="time-total" class="text-xs font-mono text-slate-400 w-10">0:00</span>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <!-- Left: Active Part Switcher -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="prevPart()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 transition cursor-pointer" title="Nhịp trước">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <span id="player-part-indicator" class="text-xs font-semibold text-amber-300 px-2">Nhịp 1/3</span>
+          <button onclick="nextPart()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 transition cursor-pointer" title="Nhịp tiếp theo">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Center: Play/Pause -->
+        <div class="flex items-center gap-3">
+          <button onclick="skipSeconds(-2)" class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs text-slate-300 font-medium cursor-pointer" title="Lùi 2 giây">-2s</button>
+          <button id="btn-play-pause" onclick="togglePlayPause()" class="w-11 h-11 rounded-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/25 transition transform active:scale-95 cursor-pointer">
+            <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button onclick="skipSeconds(2)" class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs text-slate-300 font-medium cursor-pointer" title="Tới 2 giây">+2s</button>
+        </div>
+
+        <!-- Right: Playback Speed -->
+        <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-white/10">
+          <button onclick="setPlaybackRate(0.75)" data-rate="0.75" class="rate-btn px-2 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">0.75x</button>
+          <button onclick="setPlaybackRate(0.85)" data-rate="0.85" class="rate-btn px-2 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">0.85x</button>
+          <button onclick="setPlaybackRate(1.0)" data-rate="1.0" class="rate-btn px-2 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 cursor-pointer">1.0x</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden Native Audio Element for Uploaded WAV/MP3 Files -->
+  <audio id="native-audio" preload="auto"></audio>
+
+  <!-- Modal: Hồ sơ nhân vật & Hướng dẫn diễn xuất (Kathy Uyen Audition Brief) -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card border-amber-400/30 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">DRAGON'S BACK · CASTING BRIEF (KATHY UYÊN)</span>
+          <h2 class="text-lg font-bold text-white mt-0.5">Hồ Sơ Nhân Vật LINH & Bí Quyết Tập Thoại</h2>
+        </div>
+        <button onclick="toggleGuideModal(false)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-200 leading-relaxed">
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5 space-y-2">
+          <h3 class="font-bold text-amber-300">01. LINH LÀ AI?</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-300">
+            <li>Khoảng <strong>8 tuổi</strong>, nhỏ con, em út trong ba đứa trẻ mồ côi đường phố ở Sài Gòn năm 1990. Tóc buộc hai bên, nụ cười làm tan chảy lòng người.</li>
+            <li><strong>Trái tim trung thực:</strong> Hiển thông minh, Trung bảo vệ, còn Linh hiểu lòng người. Em là "lương tâm" của cả nhóm và nhìn thấy người cha tốt bên trong ông Jack hay nổi nóng.</li>
+            <li><strong>Ngôn ngữ:</strong> Nói giọng miền Nam và tiếng Anh bồi đơn giản (<em>broken English</em> viết sẵn trong kịch bản — <strong>không cần sửa cho đúng ngữ pháp</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/5 space-y-2">
+          <h3 class="font-bold text-sky-300">02. TÓM TẮT TÌNH HUỐNG TRƯỚC CẢNH 64</h3>
+          <p class="text-slate-300">
+            Ba anh em cố tình dắt cựu binh Mỹ Jack đi lòng vòng để moi thêm tiền theo kế của anh Hai (Trung). Linh thương chú Jack nên đã nói thật vụ lừa. Trung giận Linh và bỏ đi. Ở Hà Nội, Jack nổi nóng giữa phố và bị công an bắt. Linh cầm danh thiếp đi xin cô Hoa thả chú Jack ra, rồi đứng cầm hoa hồng đợi chú dưới mưa ngoài nhà giam.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25">
+            <h4 class="font-bold text-emerald-300 mb-1.5">✓ NÊN LÀM KHI TẬP</h4>
+            <ul class="text-xs text-slate-200 space-y-1.5">
+              <li>• Kể như chuyện trước giờ ngủ: <em>"Con nghĩ Linh cảm thấy thế nào?"</em></li>
+              <li>• Giữ tự nhiên, ấm áp, chân thật.</li>
+              <li>• Tập ngắn 15–20 phút, khen sự cố gắng.</li>
+              <li>• Phát âm rõ tên tiếng Việt <strong>"Trung"</strong> và <strong>"Anh Hai"</strong>.</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-400/25">
+            <h4 class="font-bold text-rose-300 mb-1.5">✗ KHÔNG NÊN LÀM</h4>
+            <ul class="text-xs text-slate-200 space-y-1.5">
+              <li>• <strong>Không diễn mẫu</strong> để bé bắt chước y hệt ngữ điệu máy/người lớn.</li>
+              <li>• Không ép bé khóc hay diễn kiểu "sao nhí truyền hình".</li>
+              <li>• Không sửa ngữ pháp tiếng Anh bồi của nhân vật.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="toggleGuideModal(false)" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm cursor-pointer">
+          Đã hiểu, quay lại phòng tập
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. KỊCH BẢN & DỮ LIỆU PHÂN TÍCH ĐIỆN ẢNH (CẢNH 64 - LINH)
+    // =========================================================================
+    const SCENE_PARTS = [
+      {
+        id: 0,
+        tag: "PHÂN TÍCH DIỄN XUẤT · NHỊP 1 (4 CÂU ĐẦU)",
+        title: "Nỗi áy náy & Sự lựa chọn",
+        context: "Ngoài nhà giam Hà Nội, trời mưa xối xả. Linh đứng dưới mái hiên trú mưa, tay cầm một bông hồng. Jack tơi tả, mặt bầm dập bước ra và quỳ thấp xuống ngang tầm mắt Linh.",
+        mood: "Áy náy vì đã không giữ bí mật cho anh Hai (Trung), sợ hãi và lạc lõng khi mất anh, nhưng sâu thẳm vẫn kiên định vì biết nói thật với chú Jack là đúng.",
+        voice: "Nói nhỏ, thủ thỉ dưới mái hiên, tiết chế cảm xúc (không gào khóc). Ngập ngừng nhẹ trước câu 'Mad at me', và hạ tông giọng chắc chắn, chân thành ở câu 'Or because I choose you.'",
+        demoDuration: 13.5,
+        lines: [
+          {
+            speaker: "JACK",
+            text: "Where are the boys? Why did he go?",
+            vi: "(Hai thằng nhóc kia đâu? Sao nó lại bỏ đi?)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "Trung leave us. Anh Hai. Our big brother leave us.",
+            vi: "Trung bỏ tụi con rồi. Anh Hai. Anh hai bỏ tụi con.",
+            note: "Buồn bã, hụt hẫng; đọc rõ dấu thanh tiếng Việt 'Trung' và 'Anh Hai'",
+            start: 0.0,
+            end: 5.2
+          },
+          {
+            speaker: "JACK",
+            text: "So because of the money you would have made?",
+            vi: "(Vậy là vì số tiền lẽ ra tụi cháu kiếm được à?)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "Mad at me. I tell you about tricks.",
+            vi: "Giận cháu. Vì cháu kể chú nghe vụ lừa chú.",
+            note: "Thở nhẹ, ngập ngừng thú nhận lỗi của mình",
+            start: 5.2,
+            end: 9.4
+          },
+          {
+            speaker: "LINH",
+            text: "Or because I choose you.",
+            vi: "Hoặc vì cháu chọn chú.",
+            note: "Hạ giọng, ánh mắt nhìn thẳng Jack đầy tin cậy (câu đinh đánh mạnh vào tâm lý Jack)",
+            start: 9.4,
+            end: 13.5
+          }
+        ]
+      },
+      {
+        id: 1,
+        tag: "PHÂN TÍCH DIỄN XUẤT · NHỊP 2 (4 CÂU GIỮA)",
+        title: "Quá khứ đau thương & Sự mất mát",
+        context: "Vẫn dưới mái hiên mưa. Jack hỏi về gia đình Trung và tự trách bản thân đã làm Linh đánh mất gia đình. Một lọn tóc ướt vướng vào mắt Linh.",
+        mood: "Bình thản đến xót xa — sự chai lì tự nhiên của một đứa trẻ đường phố đã quen với mất mát. Trống rỗng, cam chịu ở hai chữ 'No more'.",
+        voice: "Kể lại bi kịch của mẹ Trung một cách giản dị như sự thật hiển nhiên, không bi lụy. Câu 'He hate Americans' nói dứt khoát, trầm; 'No more' nói nhỏ, hơi hụt hơi.",
+        demoDuration: 18.0,
+        lines: [
+          {
+            speaker: "JACK",
+            text: "Does he have family?... Someone he might go to?",
+            vi: "(Nó có gia đình gì không?... Người nào mà nó có thể tìm tới?)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "Americans threw his mama off their helicopter strut when she try to get out. Suppose to go America. Suppose to send for baby Trung.",
+            vi: "Người Mỹ ném mẹ ảnh khỏi máy bay trực thăng khi bà ấy đang cố bỏ đi. Để qua bên Mỹ. Để sau đó về đón Trung.",
+            note: "Nhịp kể đều, mộc mạc, ngắt nghỉ nhẹ trước 'Suppose to go America'",
+            start: 0.0,
+            end: 8.5
+          },
+          {
+            speaker: "JACK",
+            text: "And his father?",
+            vi: "(Còn bố nó?)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "He hate Americans.",
+            vi: "Ảnh ghét người Mỹ.",
+            note: "Ngắn gọn, thẳng thắn, hạ giọng cuối câu",
+            start: 8.5,
+            end: 10.6
+          },
+          {
+            speaker: "JACK",
+            text: "You should never have come back for me. I've cost you your family. No, Linny. You have a good one.",
+            vi: "(Đúng ra cháu không nên quay lại tìm chú... Không, Linny. Cháu có một gia đình rất tuyệt đó.)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "Nobody has no family.",
+            vi: "Không ai có gia đình hết.",
+            note: "Nhẹ nhàng, chấp nhận thực tại phũ phàng của trẻ mồ côi",
+            start: 10.6,
+            end: 13.0
+          },
+          {
+            speaker: "LINH",
+            text: "No more.",
+            vi: "Không còn nữa…",
+            note: "Rất nhỏ, trống rỗng, hụt hơi như tiếng thở dài",
+            start: 13.0,
+            end: 15.0
+          },
+          {
+            speaker: "JACK",
+            text: "Where's Hien?",
+            vi: "(Hiển đâu?)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "Gone. Try to find him.",
+            vi: "Biến mất luôn rồi. Cháu đang cố tìm ảnh.",
+            note: "Mệt mỏi nhưng vẫn giữ sự bình tĩnh",
+            start: 15.0,
+            end: 18.0
+          }
+        ]
+      },
+      {
+        id: 2,
+        tag: "PHÂN TÍCH DIỄN XUẤT · NHỊP 3 (4 CÂU CUỐI)",
+        title: "Sự đồng cảm & Thấu hiểu người cha",
+        context: "Jack dịu dàng vén lọn tóc ướt khỏi mặt Linh, xúc động nhớ về cô con gái Penny hồi nhỏ cũng buộc tóc hai chỏm đuôi heo (pigtails) và từng sợ tính nóng nảy của ông.",
+        mood: "Ngây thơ, tò mò ban đầu, sau đó chuyển sang ấm áp, bao dung và thấu hiểu sâu sắc — như một đứa con gái nhỏ đang vỗ về, tha thứ cho người cha.",
+        voice: "Nhăn mũi tò mò, ngơ ngác ở 'Pig tails?'; giọng trong trẻo ở 'Why she stopped?'; ấm áp, an ủi ở hai câu cuối ('I think daddies must be like that').",
+        demoDuration: 12.5,
+        lines: [
+          {
+            speaker: "JACK",
+            text: "When my Penny was a little girl... Put it in pigtails... Just like yours...",
+            vi: "(Hồi Penny của chú còn nhỏ... Cột thành hai chỏm đuôi heo... Y như cháu vậy…)",
+            note: "Jack nhẹ nhàng vén tóc cho Linh"
+          },
+          {
+            speaker: "LINH",
+            text: "Pig tails?",
+            vi: "\"Đuôi heo?\"",
+            note: "Nhăn mũi tò mò, lặp lại từ tiếng Anh lạ tai một cách đáng yêu",
+            start: 0.0,
+            end: 2.3
+          },
+          {
+            speaker: "JACK",
+            text: "And when I'd get home she'd come running to meet me... until... she stopped.",
+            vi: "(Rồi mỗi lần chú đi làm về, nó lại lon ton chạy ra đón... cho tới khi... nó thôi không chạy ra nữa.)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "Why she stopped?",
+            vi: "Sao không chạy ra nữa?",
+            note: "Giọng trong trẻo, ngây thơ hỏi thật lòng",
+            start: 2.3,
+            end: 4.8
+          },
+          {
+            speaker: "JACK",
+            text: "I must of frightened her sometimes... Scared her with my temper...",
+            vi: "(Chắc tại chú nhiều lúc làm nó sợ... Cái tính nóng nảy của chú làm nó hoảng...)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "I think daddies must be like that.",
+            vi: "Cháu nghĩ Ba nào cũng vậy mà.",
+            note: "Ấm áp, dịu dàng an ủi để Jack bớt tự trách",
+            start: 4.8,
+            end: 8.3
+          },
+          {
+            speaker: "JACK",
+            text: "What do you mean?",
+            vi: "(Cháu nói vậy là sao?)",
+            note: "Lời mồi của bạn diễn Jack"
+          },
+          {
+            speaker: "LINH",
+            text: "Sometime yell. Sometimes scary.",
+            vi: "Lâu lâu la hét. Lâu lâu đáng sợ.",
+            note: "Ngắt nhịp nhẹ giữa 2 vế, mỉm cười bao dung như hiểu hết lòng người lớn",
+            start: 8.3,
+            end: 12.5
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & AUDIO MANAGEMENT
+    // =========================================================================
+    let currentPartIndex = 0;
+    let showJackCues = false; // Mặc định chỉ hiện câu của Linh để khớp file WAV AI Studio
+    let calibratorMode = false;
+    let loopLineIndex = null; // Index trong danh sách câu của Linh đang lặp
+    let playbackRate = 1.0;
+
+    // Lưu trữ file audio người dùng upload cho từng phần (0, 1, 2)
+    const uploadedAudios = [
+      { url: null, name: null, duration: null },
+      { url: null, name: null, duration: null },
+      { url: null, name: null, duration: null }
+    ];
+
+    // Biến điều khiển chế độ Demo (nếu chưa upload file)
+    let isPlaying = false;
+    let isDemoMode = true;
+    let demoStartTime = 0;
+    let demoElapsed = 0;
+    let animFrameId = null;
+
+    // Web Audio API (Tiếng mưa nền + Âm báo chuyển câu nhẹ nhàng ở chế độ Demo)
+    let audioCtx = null;
+    let rainNode = null;
+    let rainGain = null;
+    let isRainPlaying = false;
+
+    const nativeAudio = document.getElementById("native-audio");
+
+    // =========================================================================
+    // 3. KHỞI TẠO & RENDER GIAO DIỆN
+    // =========================================================================
+    function init() {
+      renderPartDetails();
+      renderScriptLines();
+      updatePlayerUI(0, getCurrentPartDuration());
+    }
+
+    function getLinhLines(partIdx = currentPartIndex) {
+      return SCENE_PARTS[partIdx].lines.filter(l => l.speaker === "LINH");
+    }
+
+    function getCurrentPartDuration() {
+      const up = uploadedAudios[currentPartIndex];
+      if (up && up.url && up.duration) {
+        return up.duration;
+      }
+      return SCENE_PARTS[currentPartIndex].demoDuration;
+    }
+
+    // Tự động chia mốc thời gian tỷ lệ theo số lượng từ/ký tự của từng câu Linh
+    function distributeTimestampsProportional(partIdx, totalDuration) {
+      const linhLines = getLinhLines(partIdx);
+      const weights = linhLines.map(line => {
+        // Tính trọng số dựa trên số từ + dấu ngắt câu
+        const words = line.text.trim().split(/\s+/).length;
+        const pauses = (line.text.match(/[.?!]/g) || []).length * 1.8;
+        return words + pauses;
+      });
+      const totalWeight = weights.reduce((a, b) => a + b, 0);
+
+      let cursor = 0;
+      linhLines.forEach((line, idx) => {
+        const slice = (weights[idx] / totalWeight) * totalDuration;
+        line.start = Number(cursor.toFixed(2));
+        cursor += slice;
+        line.end = idx === linhLines.length - 1 ? Number(totalDuration.toFixed(2)) : Number(cursor.toFixed(2));
+      });
+    }
+
+    function renderPartDetails() {
+      const part = SCENE_PARTS[currentPartIndex];
+      document.getElementById("detail-part-tag").textContent = part.tag;
+      document.getElementById("detail-part-title").textContent = part.title;
+      document.getElementById("detail-context").textContent = part.context;
+      document.getElementById("detail-mood").textContent = part.mood;
+      document.getElementById("detail-voice").textContent = part.voice;
+      document.getElementById("player-part-indicator").textContent = `Nhịp ${currentPartIndex + 1}/3`;
+
+      // Highlight card đang chọn
+      [0, 1, 2].forEach(idx => {
+        const card = document.getElementById(`part-card-${idx}`);
+        if (idx === currentPartIndex) {
+          card.className = "rounded-2xl p-3.5 border border-amber-400/60 bg-amber-500/10 cursor-pointer transition shadow-lg";
+        } else {
+          card.className = "rounded-2xl p-3.5 border border-white/10 bg-slate-900/50 cursor-pointer transition hover:border-white/25";
+        }
+      });
+    }
+
+    function renderScriptLines() {
+      const container = document.getElementById("script-lines-container");
+      const part = SCENE_PARTS[currentPartIndex];
+      container.innerHTML = "";
+
+      let linhCounter = 0;
+
+      part.lines.forEach((line) => {
+        if (line.speaker === "JACK") {
+          if (!showJackCues) return;
+          const cueDiv = document.createElement("div");
+          cueDiv.className = "px-4 py-2.5 rounded-2xl bg-slate-950/50 border border-white/5 text-slate-400 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-1";
+          cueDiv.innerHTML = `
+            <div>
+              <span class="font-bold text-slate-500 uppercase text-[11px] mr-2">JACK (Bạn diễn):</span>
+              <span class="italic text-slate-300">"${line.text}"</span>
+              <span class="block text-xs text-slate-500 mt-0.5">${line.vi}</span>
+            </div>
+            <span class="text-[11px] text-slate-500 shrink-0">${line.note}</span>
+          `;
+          container.appendChild(cueDiv);
+          return;
+        }
+
+        // Dòng thoại của LINH
+        const lIdx = linhCounter++;
+        const words = line.text.split(/\s+/);
+        const wordsHtml = words.map((w, wIdx) => 
+          `<span class="word-span" data-line="${lIdx}" data-word="${wIdx}">${w}</span>`
+        ).join(" ");
+
+        const isLooped = loopLineIndex === lIdx;
+
+        const lineCard = document.createElement("div");
+        lineCard.id = `linh-line-${lIdx}`;
+        lineCard.onclick = () => seekToLine(lIdx);
+        lineCard.className = `group relative p-4 sm:p-5 rounded-2xl border transition-all duration-200 cursor-pointer ${
+          isLooped
+            ? "border-sky-400/60 bg-sky-500/10"
+            : "border-white/10 bg-slate-900/70 hover:border-amber-400/40 hover:bg-slate-900"
+        }`;
+
+        lineCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs tracking-wide">LINH · CÂU ${lIdx + 1}</span>
+              <span class="text-xs font-mono text-slate-400">[${formatTime(line.start)} – ${formatTime(line.end)}]</span>
+              ${isLooped ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">🔁 Đang lặp</span>' : ''}
+            </div>
+            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+              ${calibratorMode ? `
+                <button onclick="stampCurrentTime(${lIdx})" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+                  ⏱ Gắn mốc hiện tại
+                </button>
+              ` : ''}
+              <button onclick="toggleSpecificLineLoop(${lIdx})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-white/10 transition cursor-pointer" title="Lặp riêng câu này">
+                🔁
+              </button>
+            </div>
+          </div>
+
+          <!-- English Spoken Text (Word-by-word sync) -->
+          <p class="text-lg sm:text-xl font-semibold text-slate-100 leading-snug tracking-tight">
+            ${wordsHtml}
+          </p>
+
+          <!-- Vietnamese Meaning -->
+          <p class="text-sm text-amber-200/80 mt-1.5 font-medium">
+            "${line.vi}"
+          </p>
+
+          <!-- Acting Note for this exact line -->
+          <div class="mt-2.5 pt-2 border-t border-white/5 flex items-center gap-1.5 text-xs text-slate-400">
+            <span class="text-sky-400">🎭 Sắc thái:</span>
+            <span>${line.note}</span>
+          </div>
+        `;
+
+        container.appendChild(lineCard);
+      });
+    }
+
+    // =========================================================================
+    // 4. XỬ LÝ FILE AUDIO & PHÁT ĐỒNG BỘ (NATIVE + DEMO FALLBACK)
+    // =========================================================================
+    function handleFileUpload(partIdx, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const objectUrl = URL.createObjectURL(file);
+      const tempAudio = new Audio(objectUrl);
+
+      tempAudio.addEventListener("loadedmetadata", () => {
+        const dur = tempAudio.duration;
+        uploadedAudios[partIdx] = {
+          url: objectUrl,
+          name: file.name,
+          duration: dur
+        };
+
+        // Cập nhật badge & nhãn nút
+        document.getElementById(`file-label-${partIdx}`).textContent = `✅ ${file.name}`;
+        const badge = document.getElementById(`badge-status-${partIdx}`);
+        badge.textContent = `File thật (${formatTime(dur)})`;
+        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium";
+
+        // Tự động chia khớp thời gian sub theo độ dài file thật
+        distributeTimestampsProportional(partIdx, dur);
+
+        showToast(`Đã đính kèm "${file.name}" (${formatTime(dur)}) và tự động khớp sub!`);
+
+        if (partIdx === currentPartIndex) {
+          selectPart(partIdx);
+        }
+      });
+
+      tempAudio.addEventListener("error", () => {
+        showToast("Không thể đọc file âm thanh này. Vui lòng chọn file WAV hoặc MP3 hợp lệ.");
+      });
+    }
+
+    function selectPart(partIdx) {
+      stopPlayback();
+      currentPartIndex = partIdx;
+      loopLineIndex = null;
+      updateLoopButtonUI();
+
+      const up = uploadedAudios[partIdx];
+      if (up && up.url) {
+        isDemoMode = false;
+        nativeAudio.src = up.url;
+        nativeAudio.playbackRate = playbackRate;
+        nativeAudio.currentTime = 0;
+      } else {
+        isDemoMode = true;
+        nativeAudio.removeAttribute("src");
+        demoElapsed = 0;
+      }
+
+      renderPartDetails();
+      renderScriptLines();
+      updatePlayerUI(0, getCurrentPartDuration());
+      resetSubtitleHighlight();
+    }
+
+    function playPart(partIdx) {
+      if (currentPartIndex !== partIdx) {
+        selectPart(partIdx);
+      }
+      startPlayback();
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      updatePlayPauseIcons(true);
+
+      if (!isDemoMode && uploadedAudios[currentPartIndex].url) {
+        nativeAudio.playbackRate = playbackRate;
+        nativeAudio.play().catch(() => {
+          showToast("Trình duyệt chặn tự động phát, hãy bấm Play lần nữa.");
+        });
+        runSyncLoop();
+      } else {
+        // Chế độ mô phỏng thời gian thực (khi chưa nạp file WAV)
+        demoStartTime = performance.now() - (demoElapsed * 1000) / playbackRate;
+        runSyncLoop();
+      }
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      updatePlayPauseIcons(false);
+      if (!isDemoMode) {
+        nativeAudio.pause();
+      }
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+    }
+
+    function stopPlayback() {
+      pausePlayback();
+      demoElapsed = 0;
+      if (!isDemoMode) {
+        nativeAudio.currentTime = 0;
+      }
+    }
+
+    function runSyncLoop() {
+      if (!isPlaying) return;
+
+      const totalDur = getCurrentPartDuration();
+      let currentTime = 0;
+
+      if (!isDemoMode) {
+        currentTime = nativeAudio.currentTime;
+      } else {
+        currentTime = ((performance.now() - demoStartTime) / 1000) * playbackRate;
+        demoElapsed = currentTime;
+      }
+
+      // Kiểm tra chế độ lặp 1 câu
+      const linhLines = getLinhLines();
+      if (loopLineIndex !== null && linhLines[loopLineIndex]) {
+        const targetLine = linhLines[loopLineIndex];
+        if (currentTime >= targetLine.end) {
+          seekToTime(targetLine.start);
+          animFrameId = requestAnimationFrame(runSyncLoop);
+          return;
+        }
+      }
+
+      // Kết thúc đoạn
+      if (currentTime >= totalDur) {
+        updatePlayerUI(totalDur, totalDur);
+        pausePlayback();
+        demoElapsed = 0;
+        if (!isDemoMode) nativeAudio.currentTime = 0;
+        return;
+      }
+
+      updatePlayerUI(currentTime, totalDur);
+      syncSubtitlesToTime(currentTime);
+
+      animFrameId = requestAnimationFrame(runSyncLoop);
+    }
+
+    // =========================================================================
+    // 5. ĐỒNG BỘ SUB CHỮ TỪNG TỪ (KARAOKE HIGHLIGHTER)
+    // =========================================================================
+    function syncSubtitlesToTime(t) {
+      const linhLines = getLinhLines();
+      let activeIdx = -1;
+
+      for (let i = 0; i < linhLines.length; i++) {
+        if (t >= linhLines[i].start && t <= linhLines[i].end) {
+          activeIdx = i;
+          break;
+        }
+      }
+
+      // Cập nhật khung card từng câu
+      linhLines.forEach((line, idx) => {
+        const card = document.getElementById(`linh-line-${idx}`);
+        if (!card) return;
+
+        const wordSpans = card.querySelectorAll(".word-span");
+
+        if (idx === activeIdx) {
+          card.classList.add("active-line-glow");
+
+          // Cập nhật thanh Sub nổi ở footer
+          document.getElementById("live-subtitle-en").textContent = line.text;
+          document.getElementById("live-subtitle-vi").textContent = line.vi;
+
+          // Tính tỷ lệ tiến độ trong câu để tô sáng từng từ
+          const lineDur = Math.max(0.1, line.end - line.start);
+          const progress = Math.min(1, Math.max(0, (t - line.start) / lineDur));
+          const activeWordIdx = Math.floor(progress * wordSpans.length);
+
+          wordSpans.forEach((span, wIdx) => {
+            span.classList.remove("word-spoken", "word-current");
+            if (wIdx < activeWordIdx) {
+              span.classList.add("word-spoken");
+            } else if (wIdx === activeWordIdx) {
+              span.classList.add("word-current");
+            }
+          });
+        } else {
+          card.classList.remove("active-line-glow");
+          wordSpans.forEach(span => span.classList.remove("word-spoken", "word-current"));
+        }
+      });
+    }
+
+    function resetSubtitleHighlight() {
+      const linhLines = getLinhLines();
+      if (linhLines.length > 0) {
+        document.getElementById("live-subtitle-en").textContent = linhLines[0].text;
+        document.getElementById("live-subtitle-vi").textContent = linhLines[0].vi;
+      }
+      document.querySelectorAll(".word-span").forEach(s => s.classList.remove("word-spoken", "word-current"));
+      document.querySelectorAll("[id^='linh-line-']").forEach(c => c.classList.remove("active-line-glow"));
+    }
+
+    // =========================================================================
+    // 6. ĐIỀU KHIỂN TUA, TỐC ĐỘ, LẶP & CÂN CHỈNH TIMESTAMP
+    // =========================================================================
+    function seekToLine(lIdx) {
+      const linhLines = getLinhLines();
+      if (!linhLines[lIdx]) return;
+      seekToTime(linhLines[lIdx].start);
+      if (!isPlaying) startPlayback();
+    }
+
+    function seekToTime(seconds) {
+      const totalDur = getCurrentPartDuration();
+      const clamped = Math.max(0, Math.min(totalDur, seconds));
+
+      if (!isDemoMode && uploadedAudios[currentPartIndex].url) {
+        nativeAudio.currentTime = clamped;
+      } else {
+        demoElapsed = clamped;
+        demoStartTime = performance.now() - (demoElapsed * 1000) / playbackRate;
+      }
+
+      updatePlayerUI(clamped, totalDur);
+      syncSubtitlesToTime(clamped);
+    }
+
+    function handleSeekInput(percent) {
+      const totalDur = getCurrentPartDuration();
+      const target = (parseFloat(percent) / 100) * totalDur;
+      seekToTime(target);
+    }
+
+    function skipSeconds(delta) {
+      const current = !isDemoMode ? nativeAudio.currentTime : demoElapsed;
+      seekToTime(current + delta);
+    }
+
+    function setPlaybackRate(rate) {
+      playbackRate = rate;
+      if (!isDemoMode) {
+        nativeAudio.playbackRate = rate;
+      } else if (isPlaying) {
+        demoStartTime = performance.now() - (demoElapsed * 1000) / playbackRate;
+      }
+
+      document.querySelectorAll(".rate-btn").forEach(btn => {
+        if (parseFloat(btn.dataset.rate) === rate) {
+          btn.className = "rate-btn px-2 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 cursor-pointer";
+        } else {
+          btn.className = "rate-btn px-2 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer";
+        }
+      });
+      showToast(`Tốc độ phát: ${rate}x`);
+    }
+
+    function toggleSpecificLineLoop(lIdx) {
+      if (loopLineIndex === lIdx) {
+        loopLineIndex = null;
+        showToast("Đã tắt chế độ lặp 1 câu");
+      } else {
+        loopLineIndex = lIdx;
+        showToast(`Đang lặp lại Câu ${lIdx + 1} để bé tập thoại`);
+        seekToLine(lIdx);
+      }
+      updateLoopButtonUI();
+      renderScriptLines();
+    }
+
+    function toggleLoopLine() {
+      if (loopLineIndex !== null) {
+        loopLineIndex = null;
+        showToast("Đã tắt lặp 1 câu");
+      } else {
+        loopLineIndex = 0;
+        showToast("Đang lặp Câu 1 (Bấm 🔁 ở từng câu để đổi câu lặp)");
+      }
+      updateLoopButtonUI();
+      renderScriptLines();
+    }
+
+    function updateLoopButtonUI() {
+      const btn = document.getElementById("btn-loop-line");
+      if (loopLineIndex !== null) {
+        btn.innerHTML = `<span>🔁 Lặp Câu ${loopLineIndex + 1}: Bật</span>`;
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition flex items-center gap-1.5 cursor-pointer";
+      } else {
+        btn.innerHTML = `<span>🔁 Lặp 1 câu: Tắt</span>`;
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 transition flex items-center gap-1.5 cursor-pointer";
+      }
+    }
+
+    function toggleJackCues() {
+      showJackCues = !showJackCues;
+      const dot = document.getElementById("cue-dot");
+      const text = document.getElementById("cue-toggle-text");
+      if (showJackCues) {
+        dot.className = "w-2 h-2 rounded-full bg-sky-400";
+        text.textContent = "Chế độ: Kèm lời mồi của Jack";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        text.textContent = "Chế độ: Chỉ giọng Linh (Khớp file AI)";
+      }
+      renderScriptLines();
+    }
+
+    function toggleCalibratorMode() {
+      calibratorMode = !calibratorMode;
+      const banner = document.getElementById("calibrator-banner");
+      if (calibratorMode) {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+      renderScriptLines();
+    }
+
+    function stampCurrentTime(lIdx) {
+      const current = !isDemoMode ? nativeAudio.currentTime : demoElapsed;
+      const linhLines = getLinhLines();
+      const stamped = Number(current.toFixed(2));
+
+      linhLines[lIdx].start = stamped;
+      if (lIdx > 0 && linhLines[lIdx - 1].end > stamped) {
+        linhLines[lIdx - 1].end = stamped;
+      } else if (lIdx > 0) {
+        linhLines[lIdx - 1].end = stamped;
+      }
+
+      renderScriptLines();
+      showToast(`Đã gắn mốc bắt đầu Câu ${lIdx + 1} tại ${formatTime(stamped)}`);
+    }
+
+    function autoRecalculateTimestamps() {
+      distributeTimestampsProportional(currentPartIndex, getCurrentPartDuration());
+      renderScriptLines();
+      showToast("Đã chia lại mốc thời gian tự động theo độ dài câu!");
+    }
+
+    function prevPart() {
+      selectPart((currentPartIndex + 2) % 3);
+    }
+
+    function nextPart() {
+      selectPart((currentPartIndex + 1) % 3);
+    }
+
+    // =========================================================================
+    // 7. ÂM THANH MƯA RƠI NỀN (WEB AUDIO API PINK NOISE FILTER)
+    // =========================================================================
+    function toggleRainSound() {
+      if (isRainPlaying) {
+        if (rainGain && audioCtx) {
+          rainGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.3);
+        }
+        isRainPlaying = false;
+        document.getElementById("rain-label").textContent = "Tiếng mưa nền: Tắt";
+        document.getElementById("btn-rain-toggle").classList.remove("border-sky-400", "bg-sky-500/20");
+      } else {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        if (!rainNode) {
+          const bufferSize = 2 * audioCtx.sampleRate;
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+            output[i] *= 0.04;
+            b6 = white * 0.115926;
+          }
+
+          rainNode = audioCtx.createBufferSource();
+          rainNode.buffer = noiseBuffer;
+          rainNode.loop = true;
+
+          const lowpass = audioCtx.createBiquadFilter();
+          lowpass.type = "lowpass";
+          lowpass.frequency.value = 950;
+
+          rainGain = audioCtx.createGain();
+          rainGain.gain.value = 0.001;
+
+          rainNode.connect(lowpass);
+          lowpass.connect(rainGain);
+          rainGain.connect(audioCtx.destination);
+          rainNode.start();
+        }
+
+        rainGain.gain.setTargetAtTime(0.35, audioCtx.currentTime, 0.4);
+        isRainPlaying = true;
+        document.getElementById("rain-label").textContent = "Tiếng mưa nền: Bật";
+        document.getElementById("btn-rain-toggle").classList.add("border-sky-400", "bg-sky-500/20");
+        showToast("Đã bật tiếng mưa đêm Hà Nội giúp bé dễ nhập vai");
+      }
+    }
+
+    // =========================================================================
+    // 8. UI HELPERS & MODAL
+    // =========================================================================
+    function updatePlayerUI(current, total) {
+      document.getElementById("time-current").textContent = formatTime(current);
+      document.getElementById("time-total").textContent = formatTime(total);
+      const pct = total > 0 ? (current / total) * 100 : 0;
+      document.getElementById("seek-slider").value = pct;
+    }
+
+    function updatePlayPauseIcons(playing) {
+      const iconPlay = document.getElementById("icon-play");
+      const iconPause = document.getElementById("icon-pause");
+      if (playing) {
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+      } else {
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+      }
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function toggleGuideModal(show) {
+      const modal = document.getElementById("guide-modal");
+      if (show) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      box.classList.remove("opacity-0", "translate-y-[-10px]");
+      box.classList.add("opacity-100", "translate-y-0");
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-[-10px]");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, 3200);
+    }
+
+    // Khởi chạy ứng dụng khi tải trang
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
